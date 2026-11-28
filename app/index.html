@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Télécharger Allo Linke</title>
+<meta name="description" content="Téléchargez l'application Allo Linke : crédit et internet pour votre famille, dans plus de 180 pays.">
+<link rel="icon" href="/favicon-32.png">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F7F4;color:#1d1d1b;text-align:center}
+.box{max-width:420px;margin:0 auto;padding:40px 22px}
+img.logo{width:96px;height:96px;border-radius:22px}
+h1{font-size:24px;color:#2E5C31;margin:18px 0 6px}
+p{color:#555;line-height:1.5}
+a.btn{display:block;margin:12px 0;padding:15px;border-radius:14px;background:#2E5C31;color:#fff;text-decoration:none;font-weight:600;font-size:17px}
+a.btn.alt{background:#fff;color:#2E5C31;border:2px solid #2E5C31}
+.soon{font-size:13px;color:#C85A32;margin-top:-6px}
+</style></head>
+<body><div class="box">
+<img class="logo" src="/icon-512.png" alt="Allo Linke">
+<h1>Allo Linke</h1>
+<p>Crédit et internet pour votre famille, dans plus de 180 pays.</p>
+<a class="btn" id="android" href="#">Télécharger sur Google Play</a>
+<a class="btn" id="ios" href="#">Télécharger sur l'App Store</a>
+<div class="soon" id="iosSoon" style="display:none">Bientôt disponible sur iPhone</div>
+<a class="btn alt" href="https://allo-linke-app.onrender.com">Utiliser la version web</a>
+</div>
+<script>
+// A remplir une seule fois, quand l'app est publiée :
+var PLAY_URL = "https://play.google.com/store/apps/details?id=com.allolinke.app";
+var IOS_URL  = ""; // ex. "https://apps.apple.com/app/id1234567890" (après la publication sur l'App Store)
+var WEB_URL  = "https://allo-linke-app.onrender.com";
+
+var a=document.getElementById("android"), i=document.getElementById("ios");
+a.href=PLAY_URL;
+if(IOS_URL){ i.href=IOS_URL; } else { i.style.display="none"; document.getElementById("iosSoon").style.display="block"; }
+
+var ua=navigator.userAgent||"";
+var isAndroid=/Android/i.test(ua);
+var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+// Redirection automatique vers le bon magasin
+if(isAndroid){ location.replace(PLAY_URL); }
+else if(isIOS && IOS_URL){ location.replace(IOS_URL); }
+</script>
+</body></html>
