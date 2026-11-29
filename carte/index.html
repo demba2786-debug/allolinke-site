@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allo Linke – Utiliser une carte de recharge</title>
+<meta name="description" content="Utilisez votre carte de recharge Allo Linke sans application : tapez le code et le numéro à recharger.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E5C31">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f4ee; --surface:#ffffff; --ink:#14261a; --muted:#56665a; --line:#dde3dc;
+  --green:#2E5C31; --green-soft:#e3eee4; --accent:#C85A32; --error:#b3261e; --error-soft:#fbe9e7;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1a12; --surface:#16241a; --ink:#e8efe9; --muted:#a2b3a6; --line:#26382b;
+  --green:#7fd08a; --green-soft:#1d3322; --accent:#e07a52; --error:#ff8a80; --error-soft:#3a1d1a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-body)}
+.band{background:#2E5C31;color:#fff;padding:18px 16px 54px}
+.top{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;color:#2E5C31;display:grid;place-items:center;
+  font:800 16px var(--f-display);position:relative}
+.logo:after{content:"";position:absolute;bottom:7px;left:11px;width:16px;height:4px;border-radius:0 0 8px 8px;background:#C85A32}
+.brand{font:700 19px var(--f-display);flex:1}
+select.lang{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:6px 10px;font:600 14px var(--f-body)}
+select.lang option{color:#14261a}
+h1{max-width:520px;margin:22px auto 0;font:800 clamp(26px,7vw,34px)/1.15 var(--f-display)}
+.sub{max-width:520px;margin:8px auto 0;opacity:.88}
+main{max-width:520px;margin:-34px auto 40px;padding:0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 24px rgba(20,38,26,.08)}
+.step{display:flex;align-items:center;gap:10px;font:700 15px var(--f-body);color:var(--muted);margin:0 0 10px}
+.num{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
+.done .num{background:var(--green-soft);color:var(--green)}
+label{display:block;font-weight:600;font-size:14px;color:var(--muted);margin:12px 0 6px}
+input,select.field{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);
+  padding:0 14px;font:500 18px var(--f-body)}
+input.code{font:600 20px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+input:focus,select.field:focus{outline:none;border-color:var(--green)}
+.phone{display:flex;gap:8px;direction:ltr}
+#code,#phone{direction:ltr}
+.dial{flex:0 0 auto;display:grid;place-items:center;padding:0 12px;height:52px;border-radius:14px;background:var(--green-soft);
+  color:var(--green);font:700 17px var(--f-body)}
+button{width:100%;height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--green);color:#fff;
+  font:700 17px var(--f-body);cursor:pointer}
+@media (prefers-color-scheme: dark){button{color:#0f1a12}}
+button.ghost{background:transparent;color:var(--green);border:1.5px solid var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.value{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--green-soft);border-radius:14px;padding:14px 16px;margin-top:4px}
+.value b{font:800 28px var(--f-display);color:var(--green)}
+.recap{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.recap span{color:var(--muted)}
+.recap strong{text-align:end}
+.err{margin-top:12px;background:var(--error-soft);color:var(--error);border-radius:12px;padding:10px 14px;font-weight:600}
+.ok{text-align:center}
+.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;
+  margin:4px auto 10px;font-size:34px;font-weight:800}
+.ok h2{font:800 24px var(--f-display);margin:0 0 6px}
+.hint{color:var(--muted);font-size:14px;margin:10px 0 0}
+.hidden{display:none}
+.app{margin-top:18px;text-align:center;font-size:15px;color:var(--muted)}
+.app a{color:var(--green);font-weight:700}
+footer{max-width:520px;margin:0 auto 30px;padding:0 16px;text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+[dir="rtl"] .recap strong{text-align:start}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <div class="logo" aria-hidden="true">AL</div>
+    <div class="brand">Allo Linke</div>
+    <select class="lang" id="lang" aria-label="Langue">
+      <option value="fr">Français</option><option value="en">English</option><option value="it">Italiano</option>
+      <option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option>
+    </select>
+  </div>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="subtitle"></p>
+</div>
+
+<main>
+  <div class="card">
+    <!-- Step 1: card code -->
+    <section id="s1">
+      <p class="step"><span class="num">1</span><span data-t="step1"></span></p>
+      <label for="code" data-t="codeLabel"></label>
+      <input id="code" class="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
+        placeholder="XXXX-XXXX-XXXX" maxlength="14">
+      <button id="checkBtn" data-t="check"></button>
+    </section>
+
+    <!-- Step 2: number -->
+    <section id="s2" class="hidden">
+      <div class="value"><span data-t="cardValue"></span><b id="valueEur"></b></div>
+      <p class="step" style="margin-top:18px"><span class="num">2</span><span data-t="step2"></span></p>
+      <label for="country" data-t="country"></label>
+      <select id="country" class="field"></select>
+      <label for="phone" data-t="phone"></label>
+      <div class="phone"><span class="dial" id="dial">+221</span>
+        <input id="phone" inputmode="numeric" autocomplete="tel-national" placeholder="77 123 45 67" maxlength="20"></div>
+      <button id="previewBtn" data-t="continue"></button>
+    </section>
+
+    <!-- Step 3: confirm -->
+    <section id="s3" class="hidden">
+      <p class="step" style="margin-top:18px"><span class="num">3</span><span data-t="step3"></span></p>
+      <div class="recap">
+        <div><span data-t="rNumber"></span><strong id="rPhone"></strong></div>
+        <div id="rOpRow"><span data-t="rOperator"></span><strong id="rOp"></strong></div>
+        <div><span data-t="rCredit"></span><strong id="rLocal"></strong></div>
+        <div><span data-t="rCard"></span><strong id="rEur"></strong></div>
+      </div>
+      <p class="hint" data-t="checkNumber"></p>
+      <button id="redeemBtn" data-t="confirm"></button>
+      <button id="backBtn" class="ghost" data-t="edit"></button>
+    </section>
+
+    <!-- Done -->
+    <section id="s4" class="hidden ok">
+      <div class="tick">✓</div>
+      <h2 data-t="doneTitle"></h2>
+      <p id="doneText"></p>
+      <button id="againBtn" class="ghost" data-t="another"></button>
+    </section>
+
+    <div id="err" class="err hidden" role="alert"></div>
+  </div>
+  <p class="app"><span data-t="appText"></span> <a href="https://www.allolinke.com/app" data-t="appLink"></a></p>
+</main>
+<footer>© Allo Linke · <a href="https://www.allolinke.com/">allolinke.com</a> · <a href="mailto:contact@allolinke.com">contact@allolinke.com</a></footer>
+
+<script>
+const API = "https://allo-linke-backend.onrender.com/api";
+const T = {
+  fr:{title:"Utiliser ma carte de recharge",subtitle:"Sans application : tapez le code de la carte et le numéro à recharger.",
+    step1:"Le code de la carte",codeLabel:"Code sous la zone grattée",check:"Vérifier la carte",cardValue:"Valeur de la carte",
+    step2:"Le numéro à recharger",country:"Pays",phone:"Numéro de téléphone",continue:"Continuer",step3:"Vérifiez et confirmez",
+    rNumber:"Numéro",rOperator:"Opérateur",rCredit:"Crédit envoyé",rCard:"Carte",checkNumber:"Vérifiez bien le numéro : une recharge envoyée ne peut pas être annulée.",
+    confirm:"Confirmer la recharge",edit:"Modifier",doneTitle:"Recharge envoyée !",doneText:"{local} ont été envoyés au {phone}.",
+    another:"Utiliser une autre carte",appText:"Rechargez encore plus facilement avec l'app :",appLink:"télécharger Allo Linke",
+    eCode:"Tapez les 12 caractères du code.",ePhone:"Tapez un numéro valide.",eNet:"Connexion impossible. Vérifiez internet et réessayez.",
+    eInvalid:"Code invalide.",eUsed:"Ce code a déjà été utilisé.",eTest:"Carte de test : elle ne fonctionne pas.",eTooMany:"Trop d'essais. Réessayez dans une heure.",
+    eFail:"La recharge n'a pas pu être envoyée. Votre carte reste valable : réessayez plus tard.",wait:"Patientez…"},
+  en:{title:"Use my top-up card",subtitle:"No app needed: type the card code and the number to top up.",
+    step1:"The card code",codeLabel:"Code under the scratch area",check:"Check the card",cardValue:"Card value",
+    step2:"The number to top up",country:"Country",phone:"Phone number",continue:"Continue",step3:"Check and confirm",
+    rNumber:"Number",rOperator:"Operator",rCredit:"Credit sent",rCard:"Card",checkNumber:"Check the number carefully: a top-up cannot be cancelled once sent.",
+    confirm:"Confirm the top-up",edit:"Edit",doneTitle:"Top-up sent!",doneText:"{local} sent to {phone}.",
+    another:"Use another card",appText:"Top up even more easily with the app:",appLink:"download Allo Linke",
+    eCode:"Type the 12 characters of the code.",ePhone:"Type a valid number.",eNet:"No connection. Check your internet and try again.",
+    eInvalid:"Invalid code.",eUsed:"This code has already been used.",eTest:"Test card: it does not work.",eTooMany:"Too many tries. Try again in an hour.",
+    eFail:"The top-up could not be sent. Your card is still valid: try again later.",wait:"Please wait…"},
+  it:{title:"Usa la mia carta di ricarica",subtitle:"Senza app: scrivi il codice della carta e il numero da ricaricare.",
+    step1:"Il codice della carta",codeLabel:"Codice sotto la zona da grattare",check:"Verifica la carta",cardValue:"Valore della carta",
+    step2:"Il numero da ricaricare",country:"Paese",phone:"Numero di telefono",continue:"Continua",step3:"Verifica e conferma",
+    rNumber:"Numero",rOperator:"Operatore",rCredit:"Credito inviato",rCard:"Carta",checkNumber:"Controlla bene il numero: una ricarica inviata non può essere annullata.",
+    confirm:"Conferma la ricarica",edit:"Modifica",doneTitle:"Ricarica inviata!",doneText:"{local} inviati al {phone}.",
+    another:"Usa un'altra carta",appText:"Ricarica ancora più facilmente con l'app:",appLink:"scarica Allo Linke",
+    eCode:"Scrivi i 12 caratteri del codice.",ePhone:"Scrivi un numero valido.",eNet:"Connessione impossibile. Controlla internet e riprova.",
+    eInvalid:"Codice non valido.",eUsed:"Questo codice è già stato usato.",eTest:"Carta di test: non funziona.",eTooMany:"Troppi tentativi. Riprova tra un'ora.",
+    eFail:"La ricarica non è stata inviata. La tua carta resta valida: riprova più tardi.",wait:"Attendi…"},
+  es:{title:"Usar mi tarjeta de recarga",subtitle:"Sin aplicación: escribe el código de la tarjeta y el número a recargar.",
+    step1:"El código de la tarjeta",codeLabel:"Código bajo la zona para rascar",check:"Verificar la tarjeta",cardValue:"Valor de la tarjeta",
+    step2:"El número a recargar",country:"País",phone:"Número de teléfono",continue:"Continuar",step3:"Verifica y confirma",
+    rNumber:"Número",rOperator:"Operador",rCredit:"Saldo enviado",rCard:"Tarjeta",checkNumber:"Revisa bien el número: una recarga enviada no se puede anular.",
+    confirm:"Confirmar la recarga",edit:"Modificar",doneTitle:"¡Recarga enviada!",doneText:"{local} enviados al {phone}.",
+    another:"Usar otra tarjeta",appText:"Recarga aún más fácil con la app:",appLink:"descargar Allo Linke",
+    eCode:"Escribe los 12 caracteres del código.",ePhone:"Escribe un número válido.",eNet:"Sin conexión. Revisa internet e inténtalo de nuevo.",
+    eInvalid:"Código no válido.",eUsed:"Este código ya se ha usado.",eTest:"Tarjeta de prueba: no funciona.",eTooMany:"Demasiados intentos. Inténtalo dentro de una hora.",
+    eFail:"No se pudo enviar la recarga. Tu tarjeta sigue siendo válida: inténtalo más tarde.",wait:"Espera…"},
+  pt:{title:"Usar o meu cartão de recarga",subtitle:"Sem aplicação: escreva o código do cartão e o número a carregar.",
+    step1:"O código do cartão",codeLabel:"Código debaixo da zona a raspar",check:"Verificar o cartão",cardValue:"Valor do cartão",
+    step2:"O número a carregar",country:"País",phone:"Número de telefone",continue:"Continuar",step3:"Verifique e confirme",
+    rNumber:"Número",rOperator:"Operador",rCredit:"Crédito enviado",rCard:"Cartão",checkNumber:"Verifique bem o número: um carregamento enviado não pode ser anulado.",
+    confirm:"Confirmar o carregamento",edit:"Alterar",doneTitle:"Carregamento enviado!",doneText:"{local} enviados para {phone}.",
+    another:"Usar outro cartão",appText:"Carregue ainda mais facilmente com a app:",appLink:"descarregar Allo Linke",
+    eCode:"Escreva os 12 caracteres do código.",ePhone:"Escreva um número válido.",eNet:"Sem ligação. Verifique a internet e tente de novo.",
+    eInvalid:"Código inválido.",eUsed:"Este código já foi usado.",eTest:"Cartão de teste: não funciona.",eTooMany:"Demasiadas tentativas. Tente de novo dentro de uma hora.",
+    eFail:"Não foi possível enviar o carregamento. O seu cartão continua válido: tente mais tarde.",wait:"Aguarde…"},
+  ar:{title:"استخدام بطاقة الشحن",subtitle:"بدون تطبيق: اكتب رمز البطاقة والرقم المراد شحنه.",
+    step1:"رمز البطاقة",codeLabel:"الرمز تحت المنطقة المخفية",check:"التحقق من البطاقة",cardValue:"قيمة البطاقة",
+    step2:"الرقم المراد شحنه",country:"البلد",phone:"رقم الهاتف",continue:"متابعة",step3:"تحقق وأكّد",
+    rNumber:"الرقم",rOperator:"المشغّل",rCredit:"الرصيد المرسل",rCard:"البطاقة",checkNumber:"تحقق جيدًا من الرقم: لا يمكن إلغاء الشحن بعد إرساله.",
+    confirm:"تأكيد الشحن",edit:"تعديل",doneTitle:"تم إرسال الشحن!",doneText:"تم إرسال {local} إلى {phone}.",
+    another:"استخدام بطاقة أخرى",appText:"اشحن بسهولة أكبر مع التطبيق:",appLink:"تحميل Allo Linke",
+    eCode:"اكتب الأحرف الـ12 للرمز.",ePhone:"اكتب رقمًا صحيحًا.",eNet:"تعذّر الاتصال. تحقق من الإنترنت وحاول مجددًا.",
+    eInvalid:"رمز غير صالح.",eUsed:"تم استخدام هذا الرمز من قبل.",eTest:"بطاقة تجريبية: لا تعمل.",eTooMany:"محاولات كثيرة. حاول بعد ساعة.",
+    eFail:"تعذّر إرسال الشحن. بطاقتك ما زالت صالحة: حاول لاحقًا.",wait:"يرجى الانتظار…"},
+};
+const LANGS = Object.keys(T);
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem("al-lang"); if (s && T[s]) return s; } catch (e) {}
+  const n = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  return T[n] ? n : "fr";
+})();
+const $ = (id) => document.getElementById(id);
+const t = (k) => T[lang][k] || T.fr[k];
+let countries = [], card = null, preview = null;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.title = "Allo Linke – " + t("title");
+  $("lang").value = lang;
+  fillCountries();
+}
+$("lang").addEventListener("change", (e) => {
+  lang = e.target.value;
+  try { localStorage.setItem("al-lang", lang); } catch (err) {}
+  applyLang();
+});
+
+function countryLabel(c) {
+  try { return new Intl.DisplayNames([lang], { type: "region" }).of(c.code) || c.name; } catch (e) { return c.name; }
+}
+function fillCountries() {
+  const sel = $("country"); const keep = sel.value;
+  if (!countries.length) return;
+  const featured = countries.filter((c) => c.featured);
+  const others = countries.filter((c) => !c.featured).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b), lang));
+  sel.innerHTML = "";
+  const add = (c) => { const o = document.createElement("option"); o.value = c.code; o.textContent = `${c.flag_emoji || ""} ${countryLabel(c)}`; sel.appendChild(o); };
+  featured.forEach(add);
+  if (others.length) { const s = document.createElement("option"); s.disabled = true; s.textContent = "──────────"; sel.appendChild(s); }
+  others.forEach(add);
+  sel.value = keep || (featured[0] || countries[0]).code;
+  updateDial();
+}
+function updateDial() {
+  const c = countries.find((x) => x.code === $("country").value);
+  $("dial").textContent = c ? c.dial_code : "";
+}
+$("country").addEventListener("change", updateDial);
+
+function cleanCode(v) {
+  const m = /[?&]c=([^&#\s]+)/i.exec(v || "");
+  const raw = (m ? m[1] : v || "").toUpperCase().replace(/^ALLOLINKE:/, "").replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  return (raw.match(/.{1,4}/g) || []).join("-");
+}
+$("code").addEventListener("input", (e) => { e.target.value = cleanCode(e.target.value); });
+
+function showErr(msg) { const e = $("err"); e.textContent = msg; e.classList.toggle("hidden", !msg); }
+function serverErr(detail) {
+  const d = String(detail || "");
+  if (/déjà été utilisé/i.test(d)) return t("eUsed");
+  if (/invalide/i.test(d)) return t("eInvalid");
+  if (/test/i.test(d)) return t("eTest");
+  if (/essais/i.test(d)) return t("eTooMany");
+  if (/numéro|phone|pays/i.test(d)) return t("ePhone");
+  return t("eFail");
+}
+async function call(path, body) {
+  let r;
+  try {
+    r = await fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  } catch (e) { throw new Error(t("eNet")); }
+  let data = {}; try { data = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const d = Array.isArray(data.detail) ? "numéro" : data.detail;
+    throw new Error(r.status === 429 ? t("eTooMany") : serverErr(d));
+  }
+  return data;
+}
+function busy(btn, on) { btn.disabled = on; btn.textContent = on ? t("wait") : t(btn.dataset.t); }
+function eur(v) { return new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" }).format(v); }
+function local(v, cur) { return new Intl.NumberFormat(lang).format(v) + " " + cur; }
+
+$("checkBtn").addEventListener("click", async () => {
+  showErr("");
+  const code = cleanCode($("code").value);
+  if (code.replace(/-/g, "").length !== 12) { showErr(t("eCode")); return; }
+  busy($("checkBtn"), true);
+  try {
+    card = { code, ...(await call("/public/card/" + encodeURIComponent(code))) };
+    $("valueEur").textContent = eur(card.amount_eur);
+    $("code").readOnly = true;
+    $("checkBtn").classList.add("hidden");
+    $("s1").classList.add("done");
+    $("s2").classList.remove("hidden");
+    $("phone").focus();
+  } catch (e) { showErr(e.message); }
+  busy($("checkBtn"), false);
+});
+
+$("previewBtn").addEventListener("click", async () => {
+  showErr("");
+  const phone = $("phone").value.replace(/[^0-9]/g, "");
+  if (phone.length < 6) { showErr(t("ePhone")); return; }
+  busy($("previewBtn"), true);
+  try {
+    preview = await call("/public/card/preview", { code: card.code, country_code: $("country").value, phone });
+    preview.rawPhone = phone;
+    $("rPhone").textContent = preview.phone;
+    $("rOp").textContent = preview.operator || "";
+    $("rOpRow").classList.toggle("hidden", !preview.operator);
+    $("rLocal").textContent = local(preview.local_amount, preview.currency);
+    $("rEur").textContent = eur(preview.amount_eur);
+    $("s2").classList.add("hidden");
+    $("s3").classList.remove("hidden");
+  } catch (e) { showErr(e.message); }
+  busy($("previewBtn"), false);
+});
+
+$("backBtn").addEventListener("click", () => { showErr(""); $("s3").classList.add("hidden"); $("s2").classList.remove("hidden"); });
+
+$("redeemBtn").addEventListener("click", async () => {
+  showErr("");
+  busy($("redeemBtn"), true); $("backBtn").disabled = true;
+  try {
+    const r = await call("/public/card/redeem", { code: card.code, country_code: $("country").value, phone: preview.rawPhone });
+    $("doneText").textContent = t("doneText").replace("{local}", local(r.local_amount, r.currency)).replace("{phone}", r.phone);
+    ["s1", "s2", "s3"].forEach((id) => $(id).classList.add("hidden"));
+    $("s4").classList.remove("hidden");
+  } catch (e) { showErr(e.message); }
+  busy($("redeemBtn"), false); $("backBtn").disabled = false;
+});
+
+$("againBtn").addEventListener("click", () => {
+  card = preview = null; showErr("");
+  $("code").value = ""; $("code").readOnly = false; $("phone").value = "";
+  $("checkBtn").classList.remove("hidden"); $("s1").classList.remove("done");
+  ["s2", "s3", "s4"].forEach((id) => $(id).classList.add("hidden")); $("s1").classList.remove("hidden");
+  $("code").focus();
+});
+
+applyLang();
+const fromQr = cleanCode(new URLSearchParams(location.search).get("c") || "");
+if (fromQr) $("code").value = fromQr;
+fetch(API + "/countries").then((r) => r.json()).then((d) => { countries = d.countries || []; fillCountries(); })
+  .catch(() => showErr(t("eNet")));
+if (fromQr.replace(/-/g, "").length === 12) $("checkBtn").click();
+</script>
+</body>
+</html>
